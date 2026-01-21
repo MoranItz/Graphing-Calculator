@@ -1,12 +1,14 @@
 #pragma once 
+
+#include <stdbool.h>
 #include "tokens.h" 
 
-struct Stack { 
+
+typedef struct Stack { 
 	Token* items; 
 	int top; 
 	int capacity;
-}; 
-
+} Stack; 
 
 Stack* initStack(int capacity);
 bool isEmpty(Stack* stack);

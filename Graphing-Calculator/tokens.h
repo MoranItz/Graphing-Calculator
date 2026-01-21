@@ -1,23 +1,22 @@
 #pragma once
 
 
-enum TokenType {
+typedef enum TokenType {
 	TOKEN_NUMBER,
 	TOKEN_VARIABLE,
 	TOKEN_OPERATOR,
 	TOKEN_FUNCTION,
 	TOKEN_LPAREN,
 	TOKEN_RPAREN
-};
+} TokenType;
 
-struct Token {
+typedef struct Token {
 	TokenType type;
 	union value
 	{
 		double numberValue; // Used if type is TOKEN_NUMBER
-
 		char operatorValue;  // Used if type is TOKEN_OPERATOR
 	};
 	const char* funcName; // Used if type is TOKEN_FUNCTION
 
-};
+} Token;
