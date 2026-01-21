@@ -1,0 +1,23 @@
+#pragma once
+
+
+enum TokenType {
+	TOKEN_NUMBER,
+	TOKEN_VARIABLE,
+	TOKEN_OPERATOR,
+	TOKEN_FUNCTION,
+	TOKEN_LPAREN,
+	TOKEN_RPAREN
+};
+
+struct Token {
+	TokenType type;
+	union value
+	{
+		double numberValue; // Used if type is TOKEN_NUMBER
+
+		char operatorValue;  // Used if type is TOKEN_OPERATOR
+	};
+	const char* funcName; // Used if type is TOKEN_FUNCTION
+
+};
