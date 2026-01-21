@@ -16,6 +16,8 @@ typedef struct Token {
 	{
 		double numberValue; // Used if type is TOKEN_NUMBER
 		char operatorValue;  // Used if type is TOKEN_OPERATOR
+		char variableName;  // Used if type is TOKEN_VARIABLE
+		char* functionName; // Used if type is TOKEN_FUNCTION
 	};
 	const char* funcName; // Used if type is TOKEN_FUNCTION
 

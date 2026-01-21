@@ -50,6 +50,7 @@ void Push(Stack* stack, Token item)
 	}
 	// Increment the top index and add the new item
 	stack->items[stack->top + NEXT_STACK_ITEM] = item;
+	stack->top++;
 
 }
 
