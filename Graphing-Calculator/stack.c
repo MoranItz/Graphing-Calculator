@@ -47,6 +47,7 @@ void Push(Stack* stack, Token item)
 			exit(EXIT_FAILURE);
 		}
 		stack->items = items;
+		stack->capacity *= 2;
 	}
 	// Increment the top index and add the new item
 	stack->items[stack->top + NEXT_STACK_ITEM] = item;

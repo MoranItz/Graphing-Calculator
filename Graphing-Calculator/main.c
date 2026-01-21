@@ -7,9 +7,10 @@ void printStack(Stack* stack);
 
 int main() {
 	Stack* stack = InitializeStack(10);
-	Push(stack, createToken(TOKEN_NUMBER, 3.14, 0, 0, NULL));
-	Push(stack, createToken(TOKEN_OPERATOR, 0, '+', 0, NULL));
-	Push(stack, createToken(TOKEN_VARIABLE, 0, 0, 'x', NULL));
+    for (int i = 0; i < 45; i++) {
+        Push(stack, createToken(TOKEN_NUMBER, 3.14, 0, 0, NULL));
+    }
+
 
 	printStack(stack);
 
