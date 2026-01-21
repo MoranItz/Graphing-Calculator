@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include "tokens.h" 
 
+#define NEXT_STACK_ITEM 1
 
 typedef struct Stack { 
 	Token* items; 
@@ -10,8 +11,8 @@ typedef struct Stack {
 	int capacity;
 } Stack; 
 
-Stack* initStack(int capacity);
-bool isEmpty(Stack* stack);
-void push(Stack* stack, Token item); 
-void pop(Stack* stack); 
-Token* peek(Stack* stack);
+Stack* InitializeStack(int capacity);
+bool IsEmpty(Stack* stack);
+void Push(Stack* stack, Token item); 
+Token Pop(Stack* stack); 
+Token Peek(Stack* stack);
