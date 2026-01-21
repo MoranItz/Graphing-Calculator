@@ -6,7 +6,7 @@ void printStack(Stack* stack);
 
 
 int main() {
-	Stack* stack = InitializeStack(10);
+	Stack* stack = InitializeStack();
     for (int i = 0; i < 45; i++) {
         Push(stack, createToken(TOKEN_NUMBER, 3.14, 0, 0, NULL));
     }

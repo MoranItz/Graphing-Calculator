@@ -1,6 +1,3 @@
-#include <stdio.h>
-#include <stdlib.h>
-
 #include "stack.h"
 
 
@@ -8,18 +5,18 @@
 // and returns a pointer to the stack.
 // Input: capacity - the maximum number of items the stack can hold
 // Output: pointer to the initialized stack
-Stack* InitializeStack(int capacity) {
+Stack* InitializeStack() {
 	// Allocate memory for the stack structure
-	Stack* stack = (Stack*)malloc(sizeof(Stack) * capacity);
+	Stack* stack = (Stack*)malloc(sizeof(Stack) * STACK_INITIAL_CAPACITY);
 	if (stack == NULL) {
 		printf("Memory allocation failed during stack initialization.\n", stderr);
 		exit(EXIT_FAILURE);
 	}
 
 	// Initialize stack properties
-	stack->capacity = capacity;
+	stack->capacity = STACK_INITIAL_CAPACITY;
 	stack->top = -1;
-	stack->items = (Token*)malloc(sizeof(Token) * capacity);
+	stack->items = (Token*)malloc(sizeof(Token) * STACK_INITIAL_CAPACITY);
 	return stack;
 
 }
@@ -80,5 +77,6 @@ Token Peek(Stack* stack)
 		exit(EXIT_FAILURE);
 	}
 	return stack->items[stack->top];
+
 }
 
