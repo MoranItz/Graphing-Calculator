@@ -128,11 +128,13 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="constants.h" />
+    <ClInclude Include="parser.h" />
     <ClInclude Include="stack.h" />
     <ClInclude Include="tokenizer.h" />
     <ClInclude Include="tokens.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="parser.cpp" />
     <ClCompile Include="stack.c" />
     <ClCompile Include="main.c" />
     <ClCompile Include="tokenizer.c" />
