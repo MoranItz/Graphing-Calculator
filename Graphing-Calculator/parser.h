@@ -4,5 +4,5 @@
 
 Stack* ShuntingYardAlgorithm(Stack* stack);
 Stack* ReverseStack(Stack* stack);
-int GetPrecedence(char operat);
-bool IsRightAssociative(char operat);
+int GetPrecedence(Token token);
+bool IsRightAssociative(Token token);
