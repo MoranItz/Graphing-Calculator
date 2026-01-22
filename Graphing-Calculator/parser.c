@@ -3,13 +3,13 @@
 // Converts a stack of tokens from Infix (3+4) to Postfix (3 4 +)
 // Input: stack - The stack produced by the Tokenizer
 // Output: A new stack containing tokens in Reverse Polish Notation (RPN)
-Stack* ShuntingYardAlgorithm(Stack* infixStack)
+Stack* ShuntingYardAlgorithm(Stack* stack)
 {
     Stack* outputStack = InitializeStack();
     Stack* operatorStack = InitializeStack();
 
-    while (!IsEmpty(infixStack)) {
-        Token tempToken = Pop(infixStack);
+    while (!IsEmpty(stack)) {
+        Token tempToken = Pop(stack);
 
         switch (tempToken.type) {
         case TOKEN_NUMBER:
