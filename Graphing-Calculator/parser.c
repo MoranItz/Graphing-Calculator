@@ -1,11 +1,91 @@
 #include "parser.h"
 
 // Converts a stack of tokens from Infix (3+4) to Postfix (3 4 +)
-// Input: infixStack - The stack produced by your Tokenizer
+// Input: stack - The stack produced by the Tokenizer
 // Output: A new stack containing tokens in Reverse Polish Notation (RPN)
-Stack* ShuntingYardAlgorithm(Stack* stack)
+Stack* ShuntingYardAlgorithm(Stack* infixStack)
 {
-    return stack;
+    Stack* outputStack = InitializeStack();
+    Stack* operatorStack = InitializeStack();
+
+    while (!IsEmpty(infixStack)) {
+        Token tempToken = Pop(infixStack);
+
+        switch (tempToken.type) {
+        case TOKEN_NUMBER:
+        case TOKEN_VARIABLE:
+            Push(outputStack, tempToken);
+            break;
+
+        case TOKEN_LPAREN:
+        case TOKEN_FUNCTION:
+            Push(operatorStack, tempToken);
+            break;
+
+        case TOKEN_RPAREN:
+            HandleParenthasisInSya(operatorStack, outputStack);
+            break;
+
+        case TOKEN_OPERATOR:
+            // Pass the current operator to the handler
+            HandlePrecedenceOperators(operatorStack, outputStack, tempToken);
+            break;
+        }
+    }
+
+    while (!IsEmpty(operatorStack)) {
+        Token remaining = Pop(operatorStack);
+        // Safety: If there's an '(' left, the user forgot a ')'
+        if (remaining.type != TOKEN_LPAREN) {
+            Push(outputStack, remaining);
+        }
+    }
+
+    // Free the temporary stack structure (and its array), but NOT the tokens
+    free(operatorStack->items);
+    free(operatorStack);
+
+    return outputStack;
+
+}
+
+// Pass 'current' so we know what we are comparing the stack against!
+void HandlePrecedenceOperators(Stack* operatorStack, Stack* outputStack, Token current)
+{
+    while (!IsEmpty(operatorStack)) {
+        Token topToken = Peek(operatorStack);
+
+        // Parentheses on the operator stack act as a boundary
+        if (topToken.type == TOKEN_LPAREN) break;
+
+        int topPrec = GetPrecedence(topToken);
+        int currPrec = GetPrecedence(current);
+
+        // If top is stronger, or they are equal and current is left-associative: POP
+        if (topPrec > currPrec || (topPrec == currPrec && !IsRightAssociative(current))) {
+            Push(outputStack, Pop(operatorStack));
+        }
+        else {
+            break;
+        }
+    }
+    // ALWAYS push the current operator onto the operator stack after the loop
+    Push(operatorStack, current);
+
+}
+
+void HandleParenthasisInSya(Stack* operatorStack, Stack* outputStack)
+{
+    // Move operators from the operator stack to the output stack untill finding closing parenthasis
+    while (!IsEmpty(operatorStack) && Peek(operatorStack).type != TOKEN_LPAREN) {
+        Push(outputStack, Pop(operatorStack));
+    }
+    if (!IsEmpty) { Pop(operatorStack); } // Pop the left parenthasis ')'
+    
+    // If a function is waiting for the parenthasis
+    if (!IsEmpty(operatorStack) && Peek(operatorStack).type == TOKEN_FUNCTION) {
+        Push(outputStack, Pop(operatorStack));
+    }
 }
 
 // This function reverses the order of tokens in a stack.
