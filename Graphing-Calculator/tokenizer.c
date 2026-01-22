@@ -13,6 +13,7 @@ const char* SUPPORTED_FUNCTIONS[] = {
 	"tan",
 	"sqrt",
 	"log",
+	"ln",
 	"exp",
 	"abs",
 	"floor",
