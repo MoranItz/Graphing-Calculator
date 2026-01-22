@@ -1,26 +1,6 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include "tokenizer.h"
 
-const Constant CONSTANTS[] = {
-	{ "pi", 3.14159265358979323846 },
-	{ "e", 2.71828182845904523536 },
-	{ NULL, 0.0 } // Sentinel value to mark the end of the array
-};
-
-const char* SUPPORTED_FUNCTIONS[] = {
-	"sin",
-	"cos",
-	"tan",
-	"sqrt",
-	"log",
-	"ln",
-	"exp",
-	"abs",
-	"floor",
-	"ceil",
-	NULL // Sentinel value to mark the end of the array
-};
-
 // This function tokenizes the given mathematical expression into a stack of tokens.
 // Input: expression - the mathematical expression as a string
 // Output: pointer to a stack containing the tokens
@@ -42,8 +22,8 @@ Stack* Tokenize(const char* expression)
 			Push(stack, op);
 		}
 	}
-
 	return stack;
+
 }
 
 // This function checks if the given character is a digit or a decimal point.
@@ -112,6 +92,7 @@ double GetConstantValue(const char* constantName)
 		}
 	}
 	return -1; // Return -1 to indicate "Not a constant"
+
 }
 
 // This function reads a number from the expression string and returns it as a Token.
