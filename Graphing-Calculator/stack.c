@@ -7,9 +7,9 @@
 // Output: pointer to the initialized stack
 Stack* InitializeStack() {
 	// Allocate memory for the stack structure
-	Stack* stack = (Stack*)malloc(sizeof(Stack) * STACK_INITIAL_CAPACITY);
+	Stack* stack = (Stack*)malloc(sizeof(Stack));
 	if (stack == NULL) {
-		printf("Memory allocation failed during stack initialization.\n", stderr);
+		fprintf(stderr, "Memory allocation failed during stack initialization.\n");
 		exit(EXIT_FAILURE);
 	}
 
@@ -40,7 +40,7 @@ void Push(Stack* stack, Token item)
 		// Double the stack capacity
 		Token* items = realloc(stack->items, sizeof(Token) * stack->capacity * 2);
 		if (items == NULL) {
-			printf("Memory allocation failed during push operation.\n", stderr);
+			fprintf(stderr, "Memory allocation failed during push operation.\n");
 			exit(EXIT_FAILURE);
 		}
 		stack->items = items;
@@ -58,7 +58,7 @@ void Push(Stack* stack, Token item)
 Token Pop(Stack* stack)
 {
 	if(stack->top == -1) {
-		printf("Stack underflow on pop operation.\n", stderr);
+		fprintf(stderr, "Stack underflow on pop operation.\n");
 		exit(EXIT_FAILURE);
 	}
 	// Decrement the top index and return the top item
@@ -73,7 +73,7 @@ Token Pop(Stack* stack)
 Token Peek(Stack* stack)
 {
 	if (stack->top == -1) {
-		printf("Stack underflow on peek operation.\n", stderr);
+		fprintf(stderr, "Stack underflow on peek operation.\n");
 		exit(EXIT_FAILURE);
 	}
 	return stack->items[stack->top];

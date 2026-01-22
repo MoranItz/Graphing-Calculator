@@ -7,10 +7,7 @@
 
 #define TEMP_BUFFER_SIZE 32
 
-
-
 Stack* Tokenize(const char* expression);
-bool IsToken();
 bool IsDigit(char value);
 bool IsLetter(char value);
 bool IsFunction(const char* expression);

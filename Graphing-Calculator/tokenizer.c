@@ -1,6 +1,25 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include "tokenizer.h"
 
+const Constant CONSTANTS[] = {
+	{ "pi", 3.14159265358979323846 },
+	{ "e", 2.71828182845904523536 },
+	{ NULL, 0.0 } // Sentinel value to mark the end of the array
+};
+
+const char* SUPPORTED_FUNCTIONS[] = {
+	"sin",
+	"cos",
+	"tan",
+	"sqrt",
+	"log",
+	"exp",
+	"abs",
+	"floor",
+	"ceil",
+	NULL // Sentinel value to mark the end of the array
+};
+
 // This function tokenizes the given mathematical expression into a stack of tokens.
 // Input: expression - the mathematical expression as a string
 // Output: pointer to a stack containing the tokens
@@ -9,22 +28,21 @@ Stack* Tokenize(const char* expression)
 	Stack* stack = InitializeStack();
 	for (const char* p = expression; *p != '\0'; p++) {
 		// Skip whitespace characters
-		if(p == ' ' || p == '\t') {
-			continue; 
-		}
 		if (isdigit(*p) || *p == '.') {
 			Push(stack, ReadNumber(&p));
 			continue;
 		}
-		if (isalpha(*p)) {
+		else if (isalpha(*p)) {
 			Push(stack, ReadWord(&p));
 			continue;
 		}
-
-		Token op = ReadOperator(&p);
-		Push(stack, op);
+		else {
+			Token op = ReadOperator(&p);
+			Push(stack, op);
+		}
 	}
 
+	return stack;
 }
 
 // This function checks if the given character is a digit or a decimal point.
@@ -106,9 +124,12 @@ Token ReadNumber(const char** expressionPointer)
 	// Convert the string to a double
 	token.type = TOKEN_NUMBER;
 	token.numberValue = strtod(*expressionPointer, &valuePointer);
-	// Update the expression pointer to the next position
-	*expressionPointer = valuePointer;
 
+	// If the number has more than one character (including '.'),
+	// advance the pointer so the loop continues after the number.
+	if (valuePointer - *expressionPointer > 1) {
+		*expressionPointer = valuePointer - 1;
+	}
 	return token;
 
 }
@@ -127,12 +148,14 @@ Token ReadOperator(const char** expressionPointer)
 		break;
 	case '(':
 		token.type = TOKEN_LPAREN;
+		token.lprnChar = **expressionPointer;
 		break;
 	case ')':
 		token.type = TOKEN_RPAREN;
+		token.rprnChar = **expressionPointer;
 		break;
 	default:
-		printf(stderr, "Lexer Error: Unknown operator/Unexpected character '%c' in ReadOperator function\n", **expressionPointer, stderr);
+		fprintf(stderr, "Lexer Error: Unknown operator/Unexpected character '%c' in ReadOperator function\n", **expressionPointer);
 		exit(EXIT_FAILURE);
 	}
 
@@ -157,12 +180,13 @@ Token ReadWord(const char** expressionPointer)
 	}
 	// Add null terminator
 	buffer[i] = '\0';
+	(*expressionPointer)--;
 
 	// Check if the gathered word is a supported function
-	if (GetFunctionIndex(buffer) != -1) {
+	int functionIndex = GetFunctionIndex(buffer);
+	if (functionIndex != -1) {
 		token.type = TOKEN_FUNCTION;
-		strncpy(token.functionName, buffer, sizeof(token.functionName) - 1);
-		token.functionName[sizeof(token.functionName) - 1] = '\0';
+		token.functionName = SUPPORTED_FUNCTIONS[functionIndex];
 	}
 	else {
 		// Check if the gathered word is a known constant
@@ -178,7 +202,7 @@ Token ReadWord(const char** expressionPointer)
 		}
 		// Unknown identifier
 		else {
-			printf("Error: Unknown identifier '%s' in ReadWord function\n", buffer, stderr);
+			fprintf(stderr, "Error: Unknown identifier '%s' in ReadWord function\n", buffer);
 			exit(EXIT_FAILURE);
 		}
 	}
