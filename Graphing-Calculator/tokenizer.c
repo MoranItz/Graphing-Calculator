@@ -7,18 +7,30 @@
 Stack* Tokenize(const char* expression)
 {
 	Stack* stack = InitializeStack();
+	int expectsOperator = 0; // Flag to track if an operator is expected
+
 	for (const char* p = expression; *p != '\0'; p++) {
 		// Skip whitespace characters
 		if (isdigit(*p) || *p == '.') {
 			Push(stack, ReadNumber(&p));
+			expectsOperator = 0;
 			continue;
 		}
 		else if (isalpha(*p)) {
 			Push(stack, ReadWord(&p));
+			expectsOperator = 0;
 			continue;
 		}
 		else {
 			Token op = ReadOperator(&p);
+
+			if (op.type == TOKEN_OPERATOR && op.operatorValue == '-' && expectsOperator) {
+				op.operatorValue = '~'; // Unary minus
+			}
+
+			if(op.type == TOKEN_RPAREN) { expectsOperator = 0; } 
+			else { expectsOperator = 1; }
+
 			Push(stack, op);
 		}
 	}

@@ -114,6 +114,7 @@ int GetPrecedence(Token token) {
     if (token.type != TOKEN_OPERATOR) return 0;
 
     switch (token.operatorValue) {
+	case '~': return 6; // Unary minus
     case '!': return 5;
     case '^': return 4;
     case '*': case '/': case '%': return 3;
@@ -127,5 +128,10 @@ int GetPrecedence(Token token) {
 // Output: true if the operator is right associative, false otherwise
 bool IsRightAssociative(Token token)
 {
-    return token.type == TOKEN_OPERATOR && token.operatorValue == '^';
+    if (token.type == TOKEN_OPERATOR) {
+        if(token.operatorValue == '^' || token.operatorValue == '~') {
+            return true;
+		}
+    }
+    return false;
 }
