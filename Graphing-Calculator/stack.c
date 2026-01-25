@@ -80,3 +80,16 @@ Token Peek(Stack* stack)
 
 }
 
+
+// This function frees the memory allocated for the stack.
+// Input: stack - pointer to the stack to be freed
+void FreeStack(Stack* stack)
+{
+	if (stack == NULL) {
+		return;
+	}
+	if (stack->items != NULL) {
+		free(stack->items);
+	}
+	free(stack);
+}

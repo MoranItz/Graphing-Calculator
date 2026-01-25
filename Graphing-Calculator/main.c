@@ -1,41 +1,65 @@
 #define _CRT_SECURE_NO_WARNINGS
-#include "parser.h" // Assuming your ShuntingYard is declared here
+
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include "evaluator.h" // Assuming your ShuntingYard is declared here
 
 // Function prototypes
 void printStack(Stack* stack, const char* label);
 char* removeWhitespace(char* str);
 
 int main() {
-    while (true) {
-        char buffer[100];
-        printf("Enter math expression (e.g., 3 + 4 * 2): ");
+    char buffer[100];
+
+    while (1) {
+        printf("\n------------------------------------------\n");
+        printf("Enter math expression (or 'exit' to quit): ");
 
         if (fgets(buffer, sizeof(buffer), stdin)) {
+            // Remove newline character
             buffer[strcspn(buffer, "\n")] = 0;
 
-            char* cleanedBuffer = removeWhitespace(buffer);
+            // Exit condition
+            if (strcmp(buffer, "exit") == 0) break;
+            if (strlen(buffer) == 0) continue;
 
             // 1. Tokenize (Infix)
-            Stack* infixStack = Tokenize(cleanedBuffer);
+            // Note: If your Tokenize function doesn't handle whitespace, 
+            // use your removeWhitespace helper here.
+            Stack* infixStack = Tokenize(buffer);
 
-            // 2. IMPORTANT: Reverse the Tokenizer stack
-            // Tokenizer puts the LAST token at the top. Parser needs the FIRST at the top.
+            // 2. Reverse the Tokenizer stack
+            // We do this because the Tokenizer pushes 1, then 2, then 3.
+            // But the Parser wants to "Pop" 1 first.
             infixStack = ReverseStack(infixStack);
             printStack(infixStack, "INFIX (Ready for Parser)");
 
             // 3. Parse (Shunting Yard)
             Stack* postfixStack = ShuntingYardAlgorithm(infixStack);
 
-            // 4. Reverse the output
-            // Shunting yard builds the stack 'backwards', reverse it for the evaluator
-            //postfixStack = ReverseStack(postfixStack);
+            // Note: Depending on your SYA implementation, you might not need to reverse.
+            // If your SYA pushes tokens so the first operand is at index 0, 
+            // the EvaluatePostfix loop (i=0 to top) will work perfectly.
             printStack(postfixStack, "POSTFIX (Final RPN)");
 
-            // Cleanup (Note: ShuntingYardAlgorithm should have freed the temporary operator stack)
-            // We can free postfixStack at the very end of the program
+            // 4. Evaluate
+            double xValue = 0.0;
+            // Check if 'x' is in the expression (optional, but good for testing)
+            if (strstr(buffer, "x") != NULL) {
+                printf("Enter value for x: ");
+                scanf("%lf", &xValue);
+                getchar(); // Clear the newline from the buffer
+            }
+
+            double result = EvaluatePostfix(postfixStack, xValue);
+            printf("\n>>> RESULT: %.4f\n", result);
+
+            // 5. Cleanup
+            // Free the stacks to prevent memory leaks
+            // Make sure your FreeStack function also frees the Tokens inside!
+            FreeStack(infixStack);
+            FreeStack(postfixStack);
         }
     }
 

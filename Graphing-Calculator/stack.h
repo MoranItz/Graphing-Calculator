@@ -19,3 +19,4 @@ bool IsEmpty(Stack* stack);
 void Push(Stack* stack, Token item); 
 Token Pop(Stack* stack); 
 Token Peek(Stack* stack);
+void FreeStack(Stack* stack);
