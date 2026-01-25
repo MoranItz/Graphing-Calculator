@@ -80,7 +80,7 @@ void HandleParenthasisInSya(Stack* operatorStack, Stack* outputStack)
     while (!IsEmpty(operatorStack) && Peek(operatorStack).type != TOKEN_LPAREN) {
         Push(outputStack, Pop(operatorStack));
     }
-    if (!IsEmpty) { Pop(operatorStack); } // Pop the left parenthasis ')'
+    if (!IsEmpty(operatorStack)) { Pop(operatorStack); } // Pop the left parenthasis ')'
     
     // If a function is waiting for the parenthasis
     if (!IsEmpty(operatorStack) && Peek(operatorStack).type == TOKEN_FUNCTION) {
@@ -99,6 +99,7 @@ Stack* ReverseStack(Stack* stack)
         Token tempToken = Pop(stack);
         Push(reversedStack, tempToken);
     }
+    free(stack->items);
     free(stack);
     return reversedStack;
 

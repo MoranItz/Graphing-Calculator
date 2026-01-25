@@ -1,88 +1,70 @@
 #define _CRT_SECURE_NO_WARNINGS
-#include "tokenizer.h"
+#include "parser.h" // Assuming your ShuntingYard is declared here
 #include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
 
-Token createToken(TokenType type, double numberValue, char operatorValue, char variableName, char* functionName);
-void printStack(Stack* stack);
+// Function prototypes
+void printStack(Stack* stack, const char* label);
 char* removeWhitespace(char* str);
 
-
 int main() {
-    char buffer[100];
-    printf("Enter expression: ");
-    
-    if (fgets(buffer, sizeof(buffer), stdin)) {
-        buffer[strcspn(buffer, "\n")] = 0;
+    while (true) {
+        char buffer[100];
+        printf("Enter math expression (e.g., 3 + 4 * 2): ");
 
-        char* cleanedBuffer = removeWhitespace(buffer);
-        Stack* stack = Tokenize(cleanedBuffer);
-        printStack(stack);
+        if (fgets(buffer, sizeof(buffer), stdin)) {
+            buffer[strcspn(buffer, "\n")] = 0;
+
+            char* cleanedBuffer = removeWhitespace(buffer);
+
+            // 1. Tokenize (Infix)
+            Stack* infixStack = Tokenize(cleanedBuffer);
+
+            // 2. IMPORTANT: Reverse the Tokenizer stack
+            // Tokenizer puts the LAST token at the top. Parser needs the FIRST at the top.
+            infixStack = ReverseStack(infixStack);
+            printStack(infixStack, "INFIX (Ready for Parser)");
+
+            // 3. Parse (Shunting Yard)
+            Stack* postfixStack = ShuntingYardAlgorithm(infixStack);
+
+            // 4. Reverse the output
+            // Shunting yard builds the stack 'backwards', reverse it for the evaluator
+            //postfixStack = ReverseStack(postfixStack);
+            printStack(postfixStack, "POSTFIX (Final RPN)");
+
+            // Cleanup (Note: ShuntingYardAlgorithm should have freed the temporary operator stack)
+            // We can free postfixStack at the very end of the program
+        }
     }
 
     return 0;
 }
 
-
-
-Token createToken(TokenType type, double numberValue, char operatorValue, char variableName, char* functionName) {
-    Token token;
-    token.type = type;
-    switch (type) {
-        case TOKEN_NUMBER:
-            token.numberValue = numberValue;
-            break;
-        case TOKEN_OPERATOR:
-            token.operatorValue = operatorValue;
-            break;
-        case TOKEN_VARIABLE:
-            token.variableName = variableName;
-            break;
-        case TOKEN_FUNCTION:
-            token.functionName = functionName;
-            break;
-        default:
-            break;
-    }
-    return token;
-}
-
-void printStack(Stack* stack) {
+void printStack(Stack* stack, const char* label) {
     if (stack->top == -1) {
-        printf("Stack is empty.\n");
+        printf("%s: Stack is empty.\n", label);
         return;
     }
 
-    printf("--- STACK DEBUG (Top: %d, Capacity: %d) ---\n", stack->top, stack->capacity);
-
-    for (int i = 0; i <= stack->top; i++) {
-        printf("[%d] ", i);
-
-        // Switch based on the type of token
-        switch (stack->items[i].type) {
-        case TOKEN_NUMBER:
-            printf("NUMBER: %g\n", stack->items[i].numberValue);
-            break;
-        case TOKEN_OPERATOR:
-            printf("OPERATOR: %c\n", stack->items[i].operatorValue);
-            break;
-        case TOKEN_VARIABLE:
-            printf("VARIABLE: %c\n", stack->items[i].variableName);
-            break;
-        case TOKEN_FUNCTION:
-            printf("FUNCTION: %s\n", stack->items[i].functionName);
-            break;
-        case TOKEN_LPAREN:
-            printf("LEFT PARENTASES: %c\n", stack->items[i].lprnChar);
-            break;
-        case TOKEN_RPAREN:
-            printf("RIGHT PARENTASES: %c\n", stack->items[i].rprnChar);
-            break;
-        default:
-            printf("UNKNOWN TYPE\n");
+    printf("\n--- %s ---\n", label);
+    // We print from 0 to top-1 to see the sequence
+    for (int i = 0; i < stack->top + 1; i++) {
+        Token t = stack->items[i];
+        switch (t.type) {
+        case TOKEN_NUMBER:   printf("[%d] NUMBER: %g\n", i, t.numberValue); break;
+        case TOKEN_OPERATOR: printf("[%d] OPERATOR: %c\n", i, t.operatorValue); break;
+        case TOKEN_VARIABLE: printf("[%d] VARIABLE: %c\n", i, t.variableName); break;
+        case TOKEN_FUNCTION: printf("[%d] FUNCTION: %s\n", i, t.functionName); break;
+        case TOKEN_LPAREN:   printf("[%d] LPAREN\n", i); break;
+        case TOKEN_RPAREN:   printf("[%d] RPAREN\n", i); break;
         }
     }
     printf("------------------------------------------\n");
 }
+
+// ... your removeWhitespace remains the same ...
 
 char* removeWhitespace(char* str) {
     int i = 0, j = 0;

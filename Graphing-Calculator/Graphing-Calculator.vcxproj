@@ -128,12 +128,14 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="constants.h" />
+    <ClInclude Include="evaluator.h" />
     <ClInclude Include="parser.h" />
     <ClInclude Include="stack.h" />
     <ClInclude Include="tokenizer.h" />
     <ClInclude Include="tokens.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="evaluator.c" />
     <ClCompile Include="parser.c" />
     <ClCompile Include="stack.c" />
     <ClCompile Include="main.c" />
