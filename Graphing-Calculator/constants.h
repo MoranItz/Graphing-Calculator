@@ -26,6 +26,7 @@ static const char* SUPPORTED_FUNCTIONS[] = {
 	"sqrt",
 	"log",
 	"ln",
+	"abs",
 	NULL // Sentinel value to mark the end of the array
 };
 

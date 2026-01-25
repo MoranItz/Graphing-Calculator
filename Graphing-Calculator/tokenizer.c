@@ -7,32 +7,54 @@
 Stack* Tokenize(const char* expression)
 {
 	Stack* stack = InitializeStack();
-	int expectsOperator = 0; // Flag to track if an operator is expected
+	int expectsOperator = 0, numberOfExpressions = 0; // Flag to track if an operator is expected
+	Token currentToken, lastToken;
 
 	for (const char* p = expression; *p != '\0'; p++) {
 		// Skip whitespace characters
 		if (isdigit(*p) || *p == '.') {
-			Push(stack, ReadNumber(&p));
+			currentToken = ReadNumber(&p);
+			Push(stack, currentToken);
 			expectsOperator = 0;
-			continue;
 		}
 		else if (isalpha(*p)) {
-			Push(stack, ReadWord(&p));
-			expectsOperator = 0;
-			continue;
-		}
-		else {
-			Token op = ReadOperator(&p);
+			currentToken = ReadWord(&p);
 
-			if (op.type == TOKEN_OPERATOR && op.operatorValue == '-' && expectsOperator) {
-				op.operatorValue = '~'; // Unary minus
+			switch (currentToken.type) {
+				case TOKEN_FUNCTION:
+				case TOKEN_NUMBER:
+				case TOKEN_VARIABLE:
+				case TOKEN_RPAREN:
+					if (numberOfExpressions && lastToken.type != TOKEN_OPERATOR && lastToken.type != TOKEN_LPAREN) {
+						// Implicit multiplication (e.g., 2x, 3sin(x), (2)(3))
+						Token multToken;
+						multToken.type = TOKEN_OPERATOR;
+						multToken.operatorValue = '*';
+						Push(stack, multToken);
+					}
 			}
 
-			if(op.type == TOKEN_RPAREN) { expectsOperator = 0; } 
-			else { expectsOperator = 1; }
-
-			Push(stack, op);
+			Push(stack, currentToken);
+			expectsOperator = 0;
 		}
+		else {
+			currentToken = ReadOperator(&p);
+
+			if (currentToken.type == TOKEN_RPAREN) {
+				expectsOperator = 0;
+			}
+			else {
+				expectsOperator = 1;
+			}
+
+			if (currentToken.type == TOKEN_OPERATOR && currentToken.operatorValue == '-' && !expectsOperator) {
+				currentToken.operatorValue = '~'; // Unary minus
+			}
+
+			Push(stack, currentToken);
+		}
+		lastToken = currentToken;
+		numberOfExpressions++;
 	}
 	return stack;
 

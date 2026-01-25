@@ -80,6 +80,7 @@ double ApplyFunction(double xValue, char* functionName)
 	else if(strcmp(functionName, "sqrt") == 0) { return (xValue >= 0) ? sqrt(xValue) : NAN; }
 	else if(strcmp(functionName, "log") == 0) { return log10(xValue); }
 	else if(strcmp(functionName, "ln") == 0) { return log(xValue); }
+	else if (strcmp(functionName, "abs") == 0) { return fabs(xValue); }
 	else {
 		fprintf(stderr, "Evaluator Error: Unknown function name '%s' in ApplyFunction\n", functionName);
 		exit(EXIT_FAILURE);
