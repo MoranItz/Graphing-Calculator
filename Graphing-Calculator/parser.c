@@ -86,6 +86,7 @@ void HandleParenthasisInSya(Stack* operatorStack, Stack* outputStack)
     if (!IsEmpty(operatorStack) && Peek(operatorStack).type == TOKEN_FUNCTION) {
         Push(outputStack, Pop(operatorStack));
     }
+
 }
 
 // This function reverses the order of tokens in a stack.
@@ -109,7 +110,7 @@ Stack* ReverseStack(Stack* stack)
 // Input: operat - the operator character
 // Output: precedence value of the operator
 int GetPrecedence(Token token) {
-    if (token.type == TOKEN_FUNCTION) return 5; // Functions are very "strong"
+	if (token.type == TOKEN_FUNCTION) return 5; // Functions are very high precedence
 
     if (token.type != TOKEN_OPERATOR) return 0;
 
@@ -121,6 +122,7 @@ int GetPrecedence(Token token) {
     case '+': case '-': return 2;
     default:  return 0; // Including '(' and ')'
     }
+
 }
 
 // This function checks if a given operator is right associative.
@@ -134,4 +136,5 @@ bool IsRightAssociative(Token token)
 		}
     }
     return false;
+
 }

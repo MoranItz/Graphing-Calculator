@@ -1,5 +1,8 @@
 #pragma once
 
+#define PI 3.14159265358979323846
+#define E  2.71828182845904523536
+
 typedef struct Constant {
 	const char* name;
 	double value;
@@ -17,13 +20,12 @@ static const char* SUPPORTED_FUNCTIONS[] = {
 	"sin",
 	"cos",
 	"tan",
+	"asin",
+	"acos",
+	"atan",
 	"sqrt",
 	"log",
 	"ln",
-	"exp",
-	"abs",
-	"floor",
-	"ceil",
 	NULL // Sentinel value to mark the end of the array
 };
 
