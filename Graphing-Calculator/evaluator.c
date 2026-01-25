@@ -1,5 +1,9 @@
 #include "evaluator.h"
 
+// This function evaluates a postfix expression represented as a stack of tokens.
+// Input: postfixStack - pointer to the stack containing the postfix expression
+// 	  xValue - the value to substitute for the variable 'x'
+// Output: the evaluated result as a double
 double EvaluatePostfix(Stack* postfixStack, double xValue) {
     double valueStack[256];
     int top = -1;
@@ -36,6 +40,11 @@ double EvaluatePostfix(Stack* postfixStack, double xValue) {
     return valueStack[top];
 }
 
+// This function applies a binary operator to two operands.
+// Input: leftValue - the left operand
+// 	  rightValue - the right operand
+// 	  operat - the operator character
+// Output: the result of applying the operator
 double ApplyOperator(double leftValue, double rightValue, char operat)
 {
 	switch (operat) {
@@ -52,6 +61,10 @@ double ApplyOperator(double leftValue, double rightValue, char operat)
 	}
 }
 
+// This function applies a mathematical function to a single operand.
+// Input: xValue - the operand
+// 	  functionName - the name of the function to apply
+// Output: the result of applying the function
 double ApplyFunction(double xValue, char* functionName)
 {
 	if (functionName == NULL) {
@@ -73,7 +86,10 @@ double ApplyFunction(double xValue, char* functionName)
 	}
 }
 
+// This function converts degrees to radians.
+// Input: degrees - angle in degrees
+// Output: angle in radians
 double DegreesToRadians(double degrees)
 {
-	return degrees * (PI / 180.0);
+	return degrees * (PI / 180.0); // Conversion from degrees to radians
 }
