@@ -137,6 +137,7 @@
   <ItemGroup>
     <ClCompile Include="evaluator.c" />
     <ClCompile Include="parser.c" />
+    <ClCompile Include="source.c" />
     <ClCompile Include="stack.c" />
     <ClCompile Include="main.c" />
     <ClCompile Include="tokenizer.c" />
