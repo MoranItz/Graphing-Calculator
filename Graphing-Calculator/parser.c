@@ -50,6 +50,9 @@ Stack* ShuntingYardAlgorithm(Stack* stack)
 }
 
 // Pass current so we know what we are comparing the stack against
+// Input: operatorStack - stack of operators waiting to be output, outputStack - stack of tokens in RPN,
+// current - the operator token we are trying to place
+// Output: None, but the operatorStack and outputStack may be modified by moving operators from one to the other
 void HandlePrecedenceOperators(Stack* operatorStack, Stack* outputStack, Token current)
 {
     while (!IsEmpty(operatorStack)) {
@@ -73,6 +76,9 @@ void HandlePrecedenceOperators(Stack* operatorStack, Stack* outputStack, Token c
 
 }
 
+// This function handles the logic for when a right parenthasis is encountered in the Shunting Yard Algorithm.
+// Input: operatorStack - stack of operators waiting to be output, outputStack - stack of tokens in RPN
+// Output: None, but the operatorStack and outputStack may be modified by moving operators from one to the other
 void HandleParenthasisInSya(Stack* operatorStack, Stack* outputStack)
 {
     // Move operators from the operator stack to the output stack untill finding closing parenthasis
