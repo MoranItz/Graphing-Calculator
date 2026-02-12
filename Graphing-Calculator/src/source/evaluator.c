@@ -5,39 +5,39 @@
 // 	  xValue - the value to substitute for the variable 'x'
 // Output: the evaluated result as a double
 double EvaluatePostfix(Stack* postfixStack, double xValue) {
-    double valueStack[256];
-    int top = -1;
+	double valueStack[256];
+	int top = -1;
 
-    for (int i = 0; i <= postfixStack->top; i++) { // For every value in the stack
-        Token t = postfixStack->items[i]; // Get the current token
+	for (int i = 0; i <= postfixStack->top; i++) { // For every value in the stack
+		Token t = postfixStack->items[i]; // Get the current token
 
-        if (t.type == TOKEN_NUMBER) {
-            valueStack[++top] = t.numberValue;
-        }
-        else if (t.type == TOKEN_VARIABLE) {
+		if (t.type == TOKEN_NUMBER) {
+			valueStack[++top] = t.numberValue;
+		}
+		else if (t.type == TOKEN_VARIABLE) {
 			valueStack[++top] = xValue; // Replace variable with xValue
-        }
-        else if (t.type == TOKEN_OPERATOR) {
+		}
+		else if (t.type == TOKEN_OPERATOR) {
 			if (t.operatorValue == '~') { // Unary minus operator
-                double val = valueStack[top--];
-                valueStack[++top] = -val;
-            }
+				double val = valueStack[top--];
+				valueStack[++top] = -val;
+			}
 			else { // For binary operators: +, -, *, /, ^
-                double right = valueStack[top--];
-                double left = valueStack[top--];
+				double right = valueStack[top--];
+				double left = valueStack[top--];
 
 				// Apply the operator and push the result back onto the stack
-                valueStack[++top] = ApplyOperator(left, right, t.operatorValue);
-            }
-        }
-        else if (t.type == TOKEN_FUNCTION) {
-            double arg = valueStack[top--];
-            valueStack[++top] = ApplyFunction(arg, t.functionName);
-        }
-    }
+				valueStack[++top] = ApplyOperator(left, right, t.operatorValue);
+			}
+		}
+		else if (t.type == TOKEN_FUNCTION) {
+			double arg = valueStack[top--];
+			valueStack[++top] = ApplyFunction(arg, t.functionName);
+		}
+	}
 
-    // The final result is the only thing left on the stack
-    return valueStack[top];
+	// The final result is the only thing left on the stack
+	return valueStack[top];
 }
 
 // This function applies a binary operator to two operands.
@@ -51,12 +51,12 @@ double ApplyOperator(double leftValue, double rightValue, char operat)
 	case '+': return leftValue + rightValue;
 	case '-': return leftValue - rightValue;
 	case '*': return leftValue * rightValue;
-	case '/': 
+	case '/':
 		if (rightValue == 0) {
-            fprintf(stderr, "Evaluator Error: Division by zero in ApplyOperator\n");
-            exit(EXIT_FAILURE);
-        }
-        return leftValue / rightValue;
+			fprintf(stderr, "Evaluator Error: Division by zero in ApplyOperator\n");
+			exit(EXIT_FAILURE);
+		}
+		return leftValue / rightValue;
 	case '^': return pow(leftValue, rightValue);
 	}
 }
@@ -72,14 +72,14 @@ double ApplyFunction(double xValue, char* functionName)
 		exit(EXIT_FAILURE);
 	}
 	else if (strcmp(functionName, "sin") == 0) { return sin(DegreesToRadians(xValue)); }
-	else if(strcmp(functionName, "cos") == 0) { return cos(DegreesToRadians(xValue)); }
-	else if(strcmp(functionName, "tan") == 0) { return tan(DegreesToRadians(xValue)); }
-	else if(strcmp(functionName, "asin") == 0) { return asin(DegreesToRadians(xValue)); }
-	else if(strcmp(functionName, "acos") == 0) { return acos(DegreesToRadians(xValue)); }
-	else if(strcmp(functionName, "atan") == 0) { return atan(DegreesToRadians(xValue)); }
-	else if(strcmp(functionName, "sqrt") == 0) { return (xValue >= 0) ? sqrt(xValue) : NAN; }
-	else if(strcmp(functionName, "log") == 0) { return log10(xValue); }
-	else if(strcmp(functionName, "ln") == 0) { return log(xValue); }
+	else if (strcmp(functionName, "cos") == 0) { return cos(DegreesToRadians(xValue)); }
+	else if (strcmp(functionName, "tan") == 0) { return tan(DegreesToRadians(xValue)); }
+	else if (strcmp(functionName, "asin") == 0) { return asin(DegreesToRadians(xValue)); }
+	else if (strcmp(functionName, "acos") == 0) { return acos(DegreesToRadians(xValue)); }
+	else if (strcmp(functionName, "atan") == 0) { return atan(DegreesToRadians(xValue)); }
+	else if (strcmp(functionName, "sqrt") == 0) { return (xValue >= 0) ? sqrt(xValue) : NAN; }
+	else if (strcmp(functionName, "log") == 0) { return log10(xValue); }
+	else if (strcmp(functionName, "ln") == 0) { return log(xValue); }
 	else if (strcmp(functionName, "abs") == 0) { return fabs(xValue); }
 	else {
 		fprintf(stderr, "Evaluator Error: Unknown function name '%s' in ApplyFunction\n", functionName);
