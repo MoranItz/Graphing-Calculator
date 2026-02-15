@@ -7,6 +7,25 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+            <TextBlock Text="f(x) = " VerticalAlignment="Center"/>
+            <TextBox x:Name="InputExpression" Width="300" Margin="5"/>
+            <Button Content="Plot" Click="PlotButton_Click" Padding="5"/>
+            <TextBlock Text="  Min X:" VerticalAlignment="Center"/>
+            <TextBox x:Name="InputMinX" Text="-10" Width="40" Margin="2"/>
+            <TextBlock Text=" Max X:" VerticalAlignment="Center"/>
+            <TextBox x:Name="InputMaxX" Text="10" Width="40" Margin="2"/>
+            <TextBlock Text=" Min Y:" VerticalAlignment="Center"/>
+            <TextBox x:Name="InputMinY" Text="-10" Width="40" Margin="2"/>
+            <TextBlock Text=" Max Y:" VerticalAlignment="Center"/>
+            <TextBox x:Name="InputMaxY" Text="10" Width="40" Margin="2"/>
+        </StackPanel>
+
+        <Canvas x:Name="GraphCanvas" Grid.Row="1" Background="White" ClipToBounds="True" SizeChanged="GraphCanvas_SizeChanged"/>
     </Grid>
 </Window>
