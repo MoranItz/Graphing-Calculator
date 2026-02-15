@@ -21,17 +21,17 @@ Stack* Tokenize(const char* expression)
 			currentToken = ReadWord(&p);
 
 			switch (currentToken.type) {
-			case TOKEN_FUNCTION:
-			case TOKEN_NUMBER:
-			case TOKEN_VARIABLE:
-			case TOKEN_RPAREN:
-				if (numberOfExpressions && lastToken.type != TOKEN_OPERATOR && lastToken.type != TOKEN_LPAREN) {
-					// Implicit multiplication (e.g., 2x, 3sin(x), (2)(3))
-					Token multToken;
-					multToken.type = TOKEN_OPERATOR;
-					multToken.operatorValue = '*';
-					Push(stack, multToken);
-				}
+				case TOKEN_FUNCTION:
+				case TOKEN_NUMBER:
+				case TOKEN_VARIABLE:
+				case TOKEN_RPAREN:
+					if (numberOfExpressions && lastToken.type != TOKEN_OPERATOR && lastToken.type != TOKEN_LPAREN) {
+						// Implicit multiplication (e.g., 2x, 3sin(x), (2)(3))
+						Token multToken;
+						multToken.type = TOKEN_OPERATOR;
+						multToken.operatorValue = '*';
+						Push(stack, multToken);
+					}
 			}
 
 			Push(stack, currentToken);
@@ -156,7 +156,7 @@ Token ReadNumber(const char** expressionPointer)
 Token ReadOperator(const char** expressionPointer)
 {
 	Token token;
-
+	
 	switch (**expressionPointer) {
 	case '+': case '-': case '*': case '/': case '^':
 		token.type = TOKEN_OPERATOR;

@@ -86,7 +86,7 @@ void HandleParenthasisInSya(Stack* operatorStack, Stack* outputStack)
         Push(outputStack, Pop(operatorStack));
     }
     if (!IsEmpty(operatorStack)) { Pop(operatorStack); } // Pop the left parenthasis ')'
-
+    
     // If a function is waiting for the parenthasis
     if (!IsEmpty(operatorStack) && Peek(operatorStack).type == TOKEN_FUNCTION) {
         Push(outputStack, Pop(operatorStack));
@@ -115,12 +115,12 @@ Stack* ReverseStack(Stack* stack)
 // Input: operat - the operator character
 // Output: precedence value of the operator
 int GetPrecedence(Token token) {
-    if (token.type == TOKEN_FUNCTION) return 5; // Functions are very high precedence
+	if (token.type == TOKEN_FUNCTION) return 5; // Functions are very high precedence
 
     if (token.type != TOKEN_OPERATOR) return 0;
 
     switch (token.operatorValue) {
-    case '~': return 6; // Unary minus
+	case '~': return 6; // Unary minus
     case '!': return 5;
     case '^': return 4;
     case '*': case '/': case '%': return 3;
@@ -136,9 +136,9 @@ int GetPrecedence(Token token) {
 bool IsRightAssociative(Token token)
 {
     if (token.type == TOKEN_OPERATOR) {
-        if (token.operatorValue == '^' || token.operatorValue == '~') {
+        if(token.operatorValue == '^' || token.operatorValue == '~') {
             return true;
-        }
+		}
     }
     return false;
 

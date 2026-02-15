@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Graphing-Calculator/Graphing-Calculator.vcxproj" Id="1fc018ce-60ff-4cd9-a0dd-a689dfaa24b6" />
+</Solution>
