@@ -57,7 +57,7 @@ void Push(Stack* stack, Token item)
 // Output: the item popped from the stack
 Token Pop(Stack* stack)
 {
-	if (stack->top == -1) {
+	if(stack->top == -1) {
 		fprintf(stderr, "Stack underflow on pop operation.\n");
 		exit(EXIT_FAILURE);
 	}
