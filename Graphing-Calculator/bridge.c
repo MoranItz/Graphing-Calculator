@@ -29,3 +29,5 @@ __declspec(dllexport) double Calculate(const char* expression, double x) {
 
     return result;
 }
+
+// x+1  x + 1 x - variable x, operator +, number 1
