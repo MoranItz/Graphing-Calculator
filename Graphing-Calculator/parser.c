@@ -35,13 +35,13 @@ Stack* ShuntingYardAlgorithm(Stack* stack)
 
     while (!IsEmpty(operatorStack)) {
         Token remaining = Pop(operatorStack);
-        // Safety: If there's an '(' left, the user forgot a ')'
+        // If there's an '(' left, the user forgot a ')'
         if (remaining.type != TOKEN_LPAREN) {
             Push(outputStack, remaining);
         }
     }
 
-    // Free the temporary stack structure (and its array), but NOT the tokens
+    // Free the temporary stack structure (and its array), but not the tokens
     free(operatorStack->items);
     free(operatorStack);
 
@@ -49,7 +49,10 @@ Stack* ShuntingYardAlgorithm(Stack* stack)
 
 }
 
-// Pass 'current' so we know what we are comparing the stack against!
+// Pass current so we know what we are comparing the stack against
+// Input: operatorStack - stack of operators waiting to be output, outputStack - stack of tokens in RPN,
+// current - the operator token we are trying to place
+// Output: None, but the operatorStack and outputStack may be modified by moving operators from one to the other
 void HandlePrecedenceOperators(Stack* operatorStack, Stack* outputStack, Token current)
 {
     while (!IsEmpty(operatorStack)) {
@@ -61,7 +64,7 @@ void HandlePrecedenceOperators(Stack* operatorStack, Stack* outputStack, Token c
         int topPrec = GetPrecedence(topToken);
         int currPrec = GetPrecedence(current);
 
-        // If top is stronger, or they are equal and current is left-associative: POP
+        // If top is stronger, or they are equal and current is left-associative
         if (topPrec > currPrec || (topPrec == currPrec && !IsRightAssociative(current))) {
             Push(outputStack, Pop(operatorStack));
         }
@@ -69,11 +72,13 @@ void HandlePrecedenceOperators(Stack* operatorStack, Stack* outputStack, Token c
             break;
         }
     }
-    // ALWAYS push the current operator onto the operator stack after the loop
     Push(operatorStack, current);
 
 }
 
+// This function handles the logic for when a right parenthasis is encountered in the Shunting Yard Algorithm.
+// Input: operatorStack - stack of operators waiting to be output, outputStack - stack of tokens in RPN
+// Output: None, but the operatorStack and outputStack may be modified by moving operators from one to the other
 void HandleParenthasisInSya(Stack* operatorStack, Stack* outputStack)
 {
     // Move operators from the operator stack to the output stack untill finding closing parenthasis
