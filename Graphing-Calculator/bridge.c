@@ -9,21 +9,12 @@ __declspec(dllexport) double Calculate(const char* expression, double x) {
     if (expression == NULL || *expression == '\0') {
         return 0.0;
     }
-
-    // 1. Tokenize
     Stack* infixStack = Tokenize(expression);
-
-    // 2. Reverse (Shunting yard expects specific order or maybe implementation detail)
-    // Based on main.c, we reverse the stack after tokenizing.
     infixStack = ReverseStack(infixStack);
 
-    // 3. Convert to Postfix
     Stack* postfixStack = ShuntingYardAlgorithm(infixStack);
-
-    // 4. Evaluate
     double result = EvaluatePostfix(postfixStack, x);
 
-    // 5. Cleanup
     FreeStack(infixStack);
     FreeStack(postfixStack);
 
